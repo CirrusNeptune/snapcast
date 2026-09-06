@@ -424,7 +424,7 @@ bool Stream::getPlayerChunk(void* outputBuffer, const cs::usec& outputBufferDacT
                 double rate = (-shortMedian_ / 100.) * 0.00005;
                 rate = 1.0 + std::min(rate, 0.0005);
                 // LOG(INFO, LOG_TAG) << "Rate: " << rate << "\n";
-                // we are early (age > 0), this means we are playing too fast
+                // we are early (age < 0), this means we are playing too fast
                 // => the real sample rate seems to be higher, we have to insert some frames
                 setRealSampleRate(format_.rate() * rate); // 1.0001);
             }
